@@ -1,1 +1,1 @@
-Minor improvements
+Final release version

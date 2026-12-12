@@ -1,7 +1,7 @@
 {
   "name": "disfuse-desktop",
   "productName": "DisFuse",
-  "version": "0.1.6",
+  "version": "1.0.0",
   "description": "DisFuse for desktop: build Discord bots with blocks and host them on your own computer.",
   "author": "DisFuse",
   "license": "CC-BY-NC-SA-4.0",
