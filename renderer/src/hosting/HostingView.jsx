@@ -273,7 +273,7 @@ export default function HostingView({
           checked={options.autoRestart}
           onChange={(v) => setOption("autoRestart", v)}
           label="Restart if it crashes"
-          hint="Up to five times a minute, then it stays stopped so you can fix the error."
+          hint="Restarts up to five times per minute, then stops."
         />
       </div>
 
