@@ -1,0 +1,199 @@
+/* =====================================================================
+   Desktop-only styles: the sign-in screen, the offline screen, and the
+   small touches that make the website's pages feel at home in a window.
+   ===================================================================== */
+
+/* A desktop window has no browser around it: no rubber-band overscroll
+   or accidental text selection on chrome-like parts. */
+html.df-desktop,
+html.df-desktop body {
+  overscroll-behavior: none;
+}
+html.df-desktop .df-sidebar,
+html.df-desktop .workspace-navbar,
+html.df-desktop .dfb-topbar {
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.df-desktop input,
+html.df-desktop textarea,
+html.df-desktop [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Thinner native-feeling scrollbars. */
+html.df-desktop ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.df-desktop ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html.df-desktop ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+html.df-desktop ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.df-desktop-running-badge {
+  background: #35d0a0 !important;
+  color: #04140e !important;
+}
+
+/* ---- Run button in the block editor's top bar ---------------------- */
+.workspace-navbar button.df-run-btn {
+  background: #1f9d6e;
+}
+.workspace-navbar button.df-run-btn:hover {
+  background: #23b37d;
+}
+.workspace-navbar button.df-run-btn.is-running {
+  background: #14402f;
+  box-shadow: inset 0 0 0 1px #35d0a0;
+}
+.df-run-btn__dot {
+  color: #35d0a0;
+  font-size: 0.6em;
+  animation: dfh-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---- Sign in -------------------------------------------------------- */
+.dfd-signin {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(88, 101, 242, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 90%, rgba(53, 208, 160, 0.12), transparent 60%),
+    #050913;
+  color: white;
+  padding: 2rem;
+}
+.dfd-signin__card {
+  width: min(440px, 100%);
+  text-align: center;
+  padding: 2.75rem 2.25rem 2rem;
+  border-radius: 22px;
+  background: rgba(17, 22, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: dfd-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dfd-signin__logo {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 1rem;
+}
+.dfd-signin h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.5rem;
+}
+.dfd-signin p {
+  color: #aab3c5;
+  margin: 0 0 1.6rem;
+  line-height: 1.5;
+}
+.dfd-signin__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5865f2;
+  color: white;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.dfd-signin__btn:hover:not(:disabled) {
+  background: #4752c4;
+  transform: translateY(-1px);
+}
+.dfd-signin__btn:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.dfd-signin small {
+  display: block;
+  margin-top: 1.2rem;
+  color: #7c869a;
+  line-height: 1.5;
+}
+.dfd-signin small a {
+  color: #9fb2ff;
+}
+.dfd-signin__note {
+  margin: -0.6rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 182, 72, 0.1);
+  color: #ffcf86;
+  font-size: 0.9rem;
+}
+
+/* ---- Offline -------------------------------------------------------- */
+.dfd-offline {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 9, 19, 0.92);
+  backdrop-filter: blur(6px);
+  color: white;
+  animation: dfd-fade 0.2s ease;
+}
+.dfd-offline__card {
+  width: min(460px, 90vw);
+  text-align: center;
+}
+.dfd-offline__card > i {
+  font-size: 2.6rem;
+  color: #ffb648;
+  margin-bottom: 1rem;
+}
+.dfd-offline__card h1 {
+  margin: 0 0 0.6rem;
+}
+.dfd-offline__card p {
+  color: #aab3c5;
+  line-height: 1.55;
+  margin: 0 0 0.6rem;
+}
+.dfd-offline__sub {
+  font-size: 0.9rem;
+  color: #7c869a !important;
+}
+.dfd-offline__card button {
+  margin-top: 1rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  cursor: pointer;
+}
+
+@keyframes dfd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes dfd-fade {
+  from {
+    opacity: 0;
+  }
+}

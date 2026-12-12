@@ -1,0 +1,72 @@
+# Packaging for macOS, Windows (and Linux). See README.md → "Distributing".
+appId: xyz.disfuse.desktop
+productName: DisFuse
+copyright: © DisFuse
+artifactName: "${productName}-${version}-${os}-${arch}.${ext}"
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - package.json
+  - electron/**
+  - assets/**
+  - dist/renderer/**
+
+asar: true
+
+protocols:
+  - name: DisFuse
+    schemes: [disfuse]
+
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip # used by auto-update
+      arch: [arm64, x64]
+  icon: build/icon.png
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Signing/notarizing turns on automatically when these are set in the
+  # environment: CSC_LINK + CSC_KEY_PASSWORD (Developer ID certificate)
+  # and APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD + APPLE_TEAM_ID.
+  notarize: false
+  extendInfo:
+    LSUIElement: false
+    NSBluetoothAlwaysUsageDescription: "Discord's sign-in may offer passkeys."
+
+dmg:
+  title: "DisFuse ${version}"
+
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+  icon: build/icon.png
+  # Code signing: set CSC_LINK + CSC_KEY_PASSWORD, or use Azure Trusted Signing (azureSignOptions).
+
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: DisFuse
+  deleteAppDataOnUninstall: false
+
+linux:
+  target: [AppImage, deb]
+  category: Development
+  icon: build/icon.png
+
+# Where the app looks for updates (electron-updater). Fill in your GitHub
+# repository and publish with `npm run release` (GH_TOKEN in the environment).
+publish:
+  provider: github
+  owner: millionxsam
+  repo: DisFuse-Desktop
+  releaseType: release
