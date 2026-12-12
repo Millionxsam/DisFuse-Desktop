@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- The Windows (NSIS) installer artwork. Rendered to 24-bit BMPs by
+     scripts/installer-art.cjs (`npm run installer:art`):
+       #sidebar    → build/installerSidebar.bmp    164x314 (welcome / finish pages)
+       #unsidebar  → build/uninstallerSidebar.bmp  164x314 (uninstaller pages)
+       #header     → build/installerHeader.bmp     150x57  (top-right of inner pages)
+     The page and header backgrounds the installer paints around these
+     come from build/installer.nsh (MUI_BGCOLOR = #06142B): keep the edges
+     that touch them in that colour. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Ubuntu+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; background: #06142b; }
+  body { font-family: "Ubuntu Sans", "Segoe UI", sans-serif; color: #f3f7fb; }
+  .art { display: none; position: relative; overflow: hidden; }
+  body[data-v="sidebar"] #sidebar,
+  body[data-v="unsidebar"] #sidebar,
+  body[data-v="header"] #header { display: block; }
+
+  /* ---- Sidebar (164x314) ------------------------------------------- */
+  #sidebar {
+    width: 164px; height: 314px;
+    background:
+      radial-gradient(200px 170px at 50% 22%, rgba(1, 79, 152, 0.85), transparent 72%),
+      radial-gradient(150px 120px at 100% 100%, rgba(226, 63, 226, 0.22), transparent 70%),
+      radial-gradient(120px 110px at 0% 78%, rgba(53, 208, 160, 0.12), transparent 70%),
+      linear-gradient(180deg, #0a1d3d 0%, #04102a 55%, #00040f 100%);
+  }
+  /* dot grid, like the block editor canvas */
+  #sidebar::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 14px 14px; background-position: 3px 3px;
+    mask-image: linear-gradient(180deg, transparent 0%, black 35%, black 70%, transparent 100%);
+  }
+  /* bright edge where the sidebar meets the page */
+  #sidebar::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, rgba(111, 182, 255, 0) 0%, #6fb6ff 30%, #b46cff 70%, rgba(226, 63, 226, 0) 100%);
+  }
+  .halo {
+    position: absolute; left: 50%; top: 64px; width: 96px; height: 96px;
+    margin-left: -48px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(111, 182, 255, 0.35) 0%, rgba(111, 182, 255, 0) 70%);
+  }
+  .logo {
+    position: absolute; left: 50%; top: 72px; width: 80px; height: 80px; margin-left: -40px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+  .word {
+    position: absolute; top: 162px; left: 0; right: 0; text-align: center;
+    font-family: "Poetsen One", sans-serif; font-size: 25px; letter-spacing: 0.3px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+  .tag {
+    position: absolute; top: 198px; left: 14px; right: 14px; text-align: center;
+    font-size: 11px; line-height: 1.35; color: rgba(243, 247, 251, 0.72);
+  }
+  /* little block chips, a nod to the editor */
+  .chips { position: absolute; top: 34px; left: 0; right: 0; height: 20px; }
+  .chip { position: absolute; height: 8px; border-radius: 3px; opacity: 0.8; }
+  .foot {
+    position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+    font-size: 10px; font-weight: 500; letter-spacing: 1.2px; color: rgba(243, 247, 251, 0.45);
+  }
+  .foot b { color: #6fb6ff; font-weight: 600; }
+
+  /* ---- Header (150x57) --------------------------------------------- */
+  #header {
+    width: 150px; height: 57px;
+    /* left edge stays the plain header colour so the bitmap disappears
+       into the band NSIS paints around it */
+    background:
+      radial-gradient(90px 60px at 112px 30px, rgba(1, 79, 152, 0.75), transparent 75%),
+      radial-gradient(60px 40px at 150px 57px, rgba(226, 63, 226, 0.18), transparent 75%),
+      #06142b;
+  }
+  #header::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 10px 10px; background-position: 2px 2px;
+    mask-image: linear-gradient(90deg, transparent 0%, black 70%);
+  }
+  .hlogo {
+    position: absolute; right: 14px; top: 9px; width: 39px; height: 39px;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+  }
+  .hword {
+    position: absolute; right: 60px; top: 15px;
+    font-family: "Poetsen One", sans-serif; font-size: 19px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+</style>
+</head>
+<body>
+  <div id="sidebar" class="art">
+    <div class="chips">
+      <div class="chip" style="left: 22px; top: 2px;  width: 34px; background: #3d8fe0"></div>
+      <div class="chip" style="left: 60px; top: 2px;  width: 18px; background: #35d0a0"></div>
+      <div class="chip" style="left: 30px; top: 13px; width: 26px; background: #b46cff"></div>
+      <div class="chip" style="left: 100px; top: 8px; width: 40px; background: #e23fe2; opacity: 0.55"></div>
+    </div>
+    <div class="halo"></div>
+    <img class="logo" src="logo.png" alt="" />
+    <div class="word">DisFuse</div>
+    <div class="tag" id="tag">Build Discord bots with blocks, and host them on your own computer.</div>
+    <div class="foot"><b>disfuse</b>.xyz</div>
+  </div>
+
+  <div id="header" class="art">
+    <span class="hword">DisFuse</span>
+    <img class="hlogo" src="logo.png" alt="" />
+  </div>
+
+  <script>
+    const v = location.hash.slice(1) || "sidebar";
+    document.body.dataset.v = v;
+    if (v === "unsidebar") document.getElementById("tag").textContent = "Thanks for building with us. Your bots and projects stay safe in your account.";
+  </script>
+</body>
+</html>
