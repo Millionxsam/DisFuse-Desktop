@@ -1,6 +1,9 @@
 import { useState } from "react";
 
+import DocsLink from "@site/components/DocsLink.jsx";
+
 import BotConsole from "./BotConsole.jsx";
+import { DESKTOP_DOCS } from "../docs.js";
 import { HostingError } from "./generate.js";
 import {
   STATUS,
@@ -275,6 +278,12 @@ export default function HostingView({
           label="Restart if it crashes"
           hint="Restarts up to five times per minute, then stops."
         />
+        <DocsLink
+          page={DESKTOP_DOCS.keepingOnline}
+          variant="inline"
+          label="How keeping a bot online works"
+          className="dfh-options__help"
+        />
       </div>
 
       {installingRuntime && (
@@ -284,7 +293,8 @@ export default function HostingView({
             <strong>{runtime.progress?.stage ?? "Setting up Node.js"}</strong>
             <span>
               Bots run on Node.js. DisFuse downloads it once, from nodejs.org,
-              the first time you run a bot.
+              the first time you run a bot.{" "}
+              <DocsLink page={DESKTOP_DOCS.firstRun} variant="inline" label="Why?" />
             </span>
             {runtime.progress?.fraction != null && (
               <div className="dfh-progress">
@@ -307,7 +317,8 @@ export default function HostingView({
               {error ? "Couldn't run the bot" : "The bot stopped"}
             </strong>
             <span>
-              {error ?? `${bot.error}. The console below shows what happened.`}
+              {error ?? `${bot.error}. The console below shows what happened.`}{" "}
+              <DocsLink page={DESKTOP_DOCS.troubleshooting} variant="inline" label="Troubleshooting" />
             </span>
           </div>
         </div>
@@ -331,7 +342,8 @@ export default function HostingView({
             </strong>
             <span>
               The bot is running anyway, but these parts might not work as
-              built.
+              built.{" "}
+              <DocsLink page={DESKTOP_DOCS.thingsToCheck} variant="inline" label="What this means" />
             </span>
             {showWarnings && (
               <ul className="dfh-warnings">

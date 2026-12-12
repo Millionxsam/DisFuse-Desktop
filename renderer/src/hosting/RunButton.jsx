@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 
+import DocsLink from "@site/components/DocsLink.jsx";
+
 import HostingView from "./HostingView.jsx";
+import { DESKTOP_DOCS } from "../docs.js";
 import { generateBlocksBot } from "./generate.js";
 import { useBot, useRunningCount } from "./store.js";
 
@@ -38,9 +41,12 @@ function RunPanel({ project, desktopRun, onClose }) {
               </Link>
             )}
           </span>
-          <button type="button" className="dfh-icon-btn dfh-panel__close" onClick={onClose} title="Close (the bot keeps running)">
-            <i className="fa-solid fa-xmark" aria-hidden />
-          </button>
+          <div className="dfh-panel__tools">
+            <DocsLink page={DESKTOP_DOCS.hosting} title="Help: hosting your bot on this computer" />
+            <button type="button" className="dfh-icon-btn dfh-panel__close" onClick={onClose} title="Close (the bot keeps running)">
+              <i className="fa-solid fa-xmark" aria-hidden />
+            </button>
+          </div>
         </div>
         <HostingView botId={botId} name={project?.name} kind="blocks" route={route} generate={generate} />
       </div>

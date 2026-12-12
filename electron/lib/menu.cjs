@@ -74,6 +74,9 @@ function buildMenu({ windows, onQuit, checkForUpdates }) {
       role: "help",
       submenu: [
         { label: "Documentation", click: () => openExternal("https://docs.disfuse.xyz/docs/intro") },
+        { label: "Desktop App Guide", click: () => openExternal("https://docs.disfuse.xyz/docs/Desktop/introduction") },
+        { label: "Hosting Bots on This Computer", click: () => openExternal("https://docs.disfuse.xyz/docs/Desktop/hosting") },
+        { label: "Hosting Troubleshooting", click: () => openExternal("https://docs.disfuse.xyz/docs/Desktop/troubleshooting") },
         { label: "DisFuse Discord Server", click: () => openExternal("https://discord.gg/Xwx4zkQcmJ") },
         { label: "disfuse.xyz", click: () => openExternal("https://disfuse.xyz") },
         { type: "separator" },

@@ -5,6 +5,7 @@ import PageLayout, { PageHeader } from "@site/builder/components/layout/PageLayo
 import { useBuilder } from "@site/builder/state/BuilderProvider.jsx";
 
 import HostingView, { StatusPill } from "./HostingView.jsx";
+import { DESKTOP_DOCS } from "../docs.js";
 import { generateBuilderBot } from "./generate.js";
 import { useBot } from "./store.js";
 
@@ -22,7 +23,7 @@ export default function BuilderHostingPage() {
   if (!window.disfuse)
     return (
       <PageLayout crumbs={[{ label: "Hosting" }]}>
-        <PageHeader icon="fa-solid fa-server" color="#35d0a0" title="Hosting" subtitle="Hosting is part of the DisFuse desktop app." />
+        <PageHeader icon="fa-solid fa-server" color="#35d0a0" title="Hosting" subtitle="Hosting is part of the DisFuse desktop app." docs={DESKTOP_DOCS.intro} />
       </PageLayout>
     );
 
@@ -38,6 +39,7 @@ export default function BuilderHostingPage() {
           </>
         }
         subtitle="Start your bot right here. It keeps running while DisFuse is open, even on other pages or projects."
+        docs={DESKTOP_DOCS.hosting}
       />
       <div className="dfh-builder">
         <HostingView

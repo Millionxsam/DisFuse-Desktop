@@ -3,7 +3,10 @@ import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
 
+import DocsLink from "@site/components/DocsLink.jsx";
+
 import HostingView, { StatusPill } from "./HostingView.jsx";
+import { DESKTOP_DOCS } from "../docs.js";
 import { formatBytes, formatUptime, useBots, useRuntimeStatus, useTicker } from "./store.js";
 import "./hosting.css";
 
@@ -79,6 +82,7 @@ export default function HostingOverview() {
               <i className="fa-solid fa-stop" aria-hidden /> Stop all
             </button>
           )}
+          <DocsLink page={DESKTOP_DOCS.hostingPage} />
         </div>
       </header>
 
@@ -88,6 +92,9 @@ export default function HostingOverview() {
           <h2>No bots on this computer yet</h2>
           <p>
             Open a project and press <b>Run</b> in the block editor's top bar, or open <b>Hosting</b> on a DisFuse Builder project's dashboard.
+          </p>
+          <p>
+            <DocsLink page={DESKTOP_DOCS.hosting} variant="inline" label="How hosting on your computer works" />
           </p>
           <Link className="dfh-btn dfh-btn--go" to="/projects">
             <i className="fa-solid fa-cubes" aria-hidden /> Your projects

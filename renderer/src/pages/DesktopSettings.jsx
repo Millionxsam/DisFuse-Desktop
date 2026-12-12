@@ -3,6 +3,9 @@ import { Helmet } from "react-helmet-async";
 
 import Switch from "@site/components/Switch.jsx";
 import LoadingAnim from "@site/components/LoadingAnim";
+import DocsLink from "@site/components/DocsLink.jsx";
+
+import { DESKTOP_DOCS } from "../docs.js";
 
 /* Settings → Desktop app: how the app behaves on this computer. Stored
    locally, not on the account, since they're about this machine. */
@@ -42,7 +45,10 @@ export default function DesktopSettings() {
         <title>Desktop App Settings | DisFuse</title>
       </Helmet>
       <h1>Desktop app</h1>
-      <p>How DisFuse behaves on this computer. These settings are saved on this computer only.</p>
+      <p>
+        How DisFuse behaves on this computer. These settings are saved on this computer only.{" "}
+        <DocsLink page={DESKTOP_DOCS.settings} variant="inline" label="What each setting does" />
+      </p>
 
       {OPTIONS.map((option) => (
         <div className="option" key={option.key}>
