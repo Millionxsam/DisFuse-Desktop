@@ -36,18 +36,44 @@ mac:
   # environment: CSC_LINK + CSC_KEY_PASSWORD (Developer ID certificate)
   # and APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD + APPLE_TEAM_ID.
   notarize: false
+  # Without a Developer ID certificate, sign "ad hoc" (no identity). An
+  # unsigned build only carries Electron's own signature, which no longer
+  # matches once the app is assembled, and macOS calls such an app
+  # "damaged" with no way to open it. Ad hoc signed, macOS instead says it
+  # can't verify the developer and offers "Open Anyway" in Privacy &
+  # Security. Remove this line once CSC_LINK has a real certificate.
+  identity: "-"
   extendInfo:
     LSUIElement: false
     NSBluetoothAlwaysUsageDescription: "Discord's sign-in may offer passkeys."
 
 dmg:
   title: "DisFuse ${version}"
+  # Drawn from build/dmg/background.html by `npm run dmg:background`
+  # (660x450, plus a Retina copy). The icon positions below line up with
+  # the spots and arrow in that design, so change them together.
+  background: build/background.tiff
+  icon: build/volume.icns
+  iconSize: 112
+  iconTextSize: 13
+  # A disk image always holds two hidden files, its background and its
+  # icon, and a Finder set to show hidden files drops them in the middle
+  # of the window. Listing them here (as the same files the DMG would get
+  # anyway) is the only way electron-builder allows to give them a
+  # position, so they're placed below the window, out of sight.
+  contents:
+    - { x: 170, y: 228 }
+    - { x: 490, y: 228, type: link, path: /Applications }
+    - { x: 170, y: 800, type: file, path: build/background.tiff, name: .background.tiff }
+    - { x: 490, y: 800, type: file, path: build/volume.icns, name: .VolumeIcon.icns }
 
 win:
   target:
     - target: nsis
       arch: [x64, arm64]
-  icon: build/icon.png
+  # The clear logo: Windows draws icons as-is on the taskbar, where the
+  # Mac-style rounded background looks out of place.
+  icon: build/icon-win.png
   # Code signing: set CSC_LINK + CSC_KEY_PASSWORD, or use Azure Trusted Signing (azureSignOptions).
 
 nsis:
@@ -65,6 +91,12 @@ linux:
 
 # Where the app looks for updates (electron-updater). Fill in your GitHub
 # repository and publish with `npm run release` (GH_TOKEN in the environment).
+# The changelog for the release being published: the GitHub release's
+# description, and the notes the app's updater receives. Edit it before
+# each `npm run release`.
+releaseInfo:
+  releaseNotesFile: release-notes.md
+
 publish:
   provider: github
   owner: millionxsam

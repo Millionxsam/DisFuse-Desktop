@@ -8,7 +8,7 @@ import { formatBytes, formatUptime, useBots, useRuntimeStatus, useTicker } from 
 import "./hosting.css";
 
 /* =====================================================================
-   /hosting — every bot that runs on this computer
+   /hosting: every bot that runs on this computer
    ---------------------------------------------------------------------
    The one place to see and control all of them at once, whichever
    project they belong to. A bot is listed here once it has been run;

@@ -10,7 +10,7 @@ import { useBot, useRunningCount } from "./store.js";
    The block editor's Run button, beside Export, and its panel
    ---------------------------------------------------------------------
    The panel covers most of the editor and closes with Esc or the close
-   button. Closing it — or leaving the project — doesn't stop the bot.
+   button. Closing it, or leaving the project, doesn't stop the bot.
    ===================================================================== */
 
 function RunPanel({ project, desktopRun, onClose }) {

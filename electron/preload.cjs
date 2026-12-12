@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 /* =====================================================================
-   window.disfuse — what the pages may ask of the desktop app
+   window.disfuse: what the pages may ask of the desktop app
    ---------------------------------------------------------------------
    A narrow, explicit bridge: no Node, no file system, no arbitrary IPC.
    The main process also checks every call comes from the app's origin.

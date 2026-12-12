@@ -9,7 +9,7 @@
    anchor must appear exactly once in the file, and `replace` receives it
    and returns what goes in its place (normally the anchor plus the new
    code). If the website changes so an anchor no longer matches, the
-   build stops with the patch's name — update the anchor here.
+   build stops with the patch's name. Update the anchor here.
    ===================================================================== */
 
 export const OVERRIDES = {
@@ -83,24 +83,16 @@ export const PATCHES = [
     ],
   },
   {
-    name: "builder: Hosting card on the dashboard",
+    name: "builder: Run button next to Export",
     file: "builder/pages/DashboardPage.jsx",
     edits: [
       [
         'import { AnimatedNumber, Badge, Button, Chip, Skeleton, toast } from "../ui/index.js";\n',
-        after('import { HostingStatusBadge } from "@desktop/hosting/HostingStatus.jsx";\n'),
+        after('import BuilderRunButton from "@desktop/hosting/BuilderRunButton.jsx";\n'),
       ],
       [
-        "        {showSettings && (\n          <NavCard\n            onClick={() => navigate(paths.edit)}",
-        before(`        <NavCard
-          to={\`\${paths.workspace}/hosting\`}
-          icon="fa-solid fa-server"
-          tint="#35d0a0"
-          title="Hosting"
-          badge={<HostingStatusBadge projectId={project._id} />}
-          description="Run your bot on this computer. Start and stop it, and watch its live console."
-        />
-`),
+        '          Export bot\n        </Button>\n',
+        after("        <BuilderRunButton project={project} paths={paths} />\n"),
       ],
     ],
   },

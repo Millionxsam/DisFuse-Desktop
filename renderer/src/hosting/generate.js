@@ -8,8 +8,8 @@ import { envLine, prepareExport } from "@site/builder/codegen/export.js";
 /* =====================================================================
    The files a hosted bot runs from
    ---------------------------------------------------------------------
-   Exactly what Export puts in the ZIP — the same code generators, the
-   same package.json — always set up for Node.js and npm, because that is
+   Exactly what Export puts in the ZIP (the same code generators, the
+   same package.json), always set up for Node.js and npm, because that is
    what the app runs bots with. Nothing is sent anywhere: the files go
    straight to the bot's folder on this computer.
    ===================================================================== */

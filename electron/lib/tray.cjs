@@ -5,7 +5,7 @@ const { Tray, Menu, nativeImage } = require("electron");
    The menu bar (macOS) / taskbar tray (Windows) icon
    ---------------------------------------------------------------------
    Shown while any bot is running, and while the app runs in the
-   background — like the icon a call app shows while you're in a call.
+   background, like the icon a call app shows while you're in a call.
    Clicking it lists the running bots with what you can do to each.
    ===================================================================== */
 
@@ -113,7 +113,7 @@ class AppTray {
     }
 
     this.tray.setImage(running.length ? this.icons.running : this.icons.idle);
-    const title = running.length ? `DisFuse — ${running.length} bot${running.length === 1 ? "" : "s"} running` : "DisFuse — no bots running";
+    const title = running.length ? `DisFuse: ${running.length} bot${running.length === 1 ? "" : "s"} running` : "DisFuse: no bots running";
     this.tray.setToolTip(title);
 
     const botItems = running.map((bot) => ({

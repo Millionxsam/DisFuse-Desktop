@@ -17,7 +17,7 @@ const { Store } = require("../store.cjs");
    files, and everything after that is local.
 
    A bot runs in its own process, so it keeps running whatever the
-   windows do — closing the project, opening another, closing every
+   windows do: closing the project, opening another, closing every
    window. Only stopping it, quitting the app (unless the bot is set to
    keep running) or shutting the computer down ends it.
 

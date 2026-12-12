@@ -711,3 +711,16 @@
     transform: translateY(10px) scale(0.985);
   }
 }
+
+/* DisFuse Builder: Run button beside "Export bot" */
+.dfh-builder-run.is-running {
+  border-color: rgba(53, 208, 160, 0.55);
+  color: #35d0a0;
+}
+.dfh-builder-run__dot {
+  font-size: 9px;
+  animation: dfh-builder-run-pulse 1.6s ease-in-out infinite;
+}
+@keyframes dfh-builder-run-pulse {
+  50% { opacity: 0.35; }
+}

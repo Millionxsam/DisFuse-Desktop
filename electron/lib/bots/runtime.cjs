@@ -7,8 +7,8 @@ const { app, net } = require("electron");
 /* =====================================================================
    The Node.js runtime bots run on
    ---------------------------------------------------------------------
-   Bots run on a real, official Node.js — the same thing someone running
-   an exported bot by hand would install — rather than on the copy of
+   Bots run on a real, official Node.js (the same thing someone running
+   an exported bot by hand would install) rather than on the copy of
    Node inside Electron. Electron's Node has a different native-module
    ABI, so any package with a native part (and Workshop packs can add
    any package) would fail to install or load there, and it has no npm.
