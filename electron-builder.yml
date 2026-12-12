@@ -100,8 +100,12 @@ linux:
   category: Development
   icon: build/icon.png
 
-# Where the app looks for updates (electron-updater). Fill in your GitHub
-# repository and publish with `npm run release` (GH_TOKEN in the environment).
+# Where the app looks for updates (electron-updater); it's baked into
+# each build as app-update.yml. Publish with `npm run release`
+# (scripts/release.mjs, GH_TOKEN in electron-builder.env), not with
+# electron-builder's --publish: it builds first, uploads into a draft and
+# only publishes once every file, latest.yml and latest-mac.yml included,
+# is on GitHub.
 # The changelog for the release being published: the GitHub release's
 # description, and the notes the app's updater receives. Edit it before
 # each `npm run release`.

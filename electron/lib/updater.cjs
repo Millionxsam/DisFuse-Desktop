@@ -188,7 +188,12 @@ function friendlyError(error) {
     return "Couldn't reach the update server. Check your internet connection and try again.";
   if (/code signature|did not pass validation|code failed to satisfy/i.test(message))
     return "macOS rejected the update's signature. Download the new version from disfuse.xyz instead.";
-  if (/404/.test(message)) return "No release was found on the update server.";
+  /* The newest GitHub release has no latest.yml / latest-mac.yml: its
+     publish didn't finish (electron-builder uploads them last). */
+  if (/Cannot find latest.*\.yml|latest(-mac|-linux)?\.yml.*404/is.test(message))
+    return "The newest release is missing its update files, so it can't be installed automatically yet. Try again later, or download it from disfuse.xyz.";
+  if (/No published versions|Unable to find latest version/i.test(message)) return "No release was found on the update server.";
+  if (/404/.test(message)) return "The update server couldn't find the new version's files. Try again later, or download it from disfuse.xyz.";
   return message.split("\n")[0].slice(0, 300);
 }
 
