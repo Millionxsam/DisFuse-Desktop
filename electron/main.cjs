@@ -167,6 +167,8 @@ app.on("before-quit", (event) => {
 });
 
 app.on("will-quit", () => {
+  /* An update waiting (macOS ad hoc builds): swap it in once we've exited. */
+  updater.installOnQuit();
   bots?.killAll();
   bots?.flush();
   settings.flush();
@@ -235,6 +237,55 @@ function wireBots() {
   setInterval(() => bots.running().length && tray.update(), 30_000).unref();
 }
 
+/* ---- Updates ---------------------------------------------------------- */
+
+function wireUpdates() {
+  /* "Restart to update": the same say-so as quitting, but every bot stops
+     (DisFuse reopens on the new version straight away). */
+  updater.setBeforeInstall(async () => {
+    const running = bots.running();
+    if (running.length) {
+      const { response } = await dialog.showMessageBox({
+        type: "question",
+        buttons: ["Restart and update", "Cancel"],
+        defaultId: 0,
+        cancelId: 1,
+        message: `Restart DisFuse to install ${updater.state.version}?`,
+        detail: `${running.length === 1 ? "Your running bot" : `All ${running.length} running bots`} will go offline while DisFuse restarts. You can start ${running.length === 1 ? "it" : "them"} again once it reopens.`,
+      });
+      if (response !== 0) return false;
+    }
+    await bots.stopAll();
+    quitting = true;
+    return true;
+  });
+
+  let lastStatus = null;
+  updater.on("state", (state) => {
+    windows.broadcast("disfuse:updater", state);
+    /* Download progress on the Dock icon / taskbar button. */
+    const fraction = state.status === "downloading" ? Math.max(0.01, (state.progress?.percent ?? 0) / 100) : -1;
+    for (const win of windows.all()) win.setProgressBar(fraction);
+    if (state.status !== lastStatus) tray.update();
+    lastStatus = state.status;
+  });
+  updater.on("ready", (state) => {
+    if (!Notification.isSupported()) return;
+    const n = new Notification({
+      title: `DisFuse ${state.version} is ready to install`,
+      body: "Restart DisFuse to update now, or it will update the next time you quit.",
+    });
+    n.on("click", () => windows.showMain("/settings/desktop"));
+    n.show();
+  });
+}
+
+/** Menu / tray "Check for Updates…": show the status where it's visible. */
+function checkForUpdatesFromMenu() {
+  windows.showMain("/settings/desktop");
+  updater.check();
+}
+
 /* ---- IPC --------------------------------------------------------------- */
 
 function handle(channel, fn) {
@@ -249,7 +300,10 @@ function handle(channel, fn) {
 function wireIpc() {
   handle("app:info", () => ({ version: app.getVersion(), platform: process.platform, arch: process.arch, packaged: app.isPackaged }));
   handle("app:openExternal", (url) => openExternal(url));
-  handle("app:checkForUpdates", () => updater.checkManually());
+  handle("app:checkForUpdates", () => updater.check());
+  handle("updater:state", () => updater.state);
+  handle("updater:check", () => updater.check());
+  handle("updater:install", () => updater.installNow());
   handle("app:online", () => net.isOnline());
   handle("app:clearDiscordLogin", () => windows.clearDiscordLogin());
   handle("settings:get", () => {
@@ -293,14 +347,15 @@ app.whenReady().then(() => {
   runtime = new Runtime();
   bots = new BotManager(runtime);
   windows = new Windows({ store: settings, preload: PRELOAD, onAllClosed: onAllWindowsClosed, interceptClose, onLastClose: quitApp });
-  tray = new AppTray({ bots, windows, store: settings, onQuit: quitCompletely });
+  tray = new AppTray({ bots, windows, store: settings, onQuit: quitCompletely, updater });
 
   wireBots();
   wireIpc();
-  buildMenu({ windows, onQuit: quitApp, checkForUpdates: updater.checkManually });
+  wireUpdates();
+  buildMenu({ windows, onQuit: quitApp, checkForUpdates: checkForUpdatesFromMenu });
 
   const link = process.argv.find((arg) => arg.startsWith("disfuse://"));
   windows.showMain(link ? routeFromDeepLink(link) : undefined);
   tray.update();
-  updater.checkInBackground();
+  updater.check();
 });

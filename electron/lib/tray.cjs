@@ -67,8 +67,9 @@ function makeIcon(source, size, { template, dot }) {
 }
 
 class AppTray {
-  constructor({ bots, windows, store, onQuit }) {
+  constructor({ bots, windows, store, onQuit, updater }) {
     this.bots = bots;
+    this.updater = updater;
     this.windows = windows;
     this.store = store;
     this.onQuit = onQuit;
@@ -134,8 +135,17 @@ class AppTray {
       ],
     }));
 
+    const update = this.updater?.state;
+    const updateItems =
+      update?.status === "ready"
+        ? [{ type: "separator" }, { label: `Restart to update to DisFuse ${update.version}`, click: () => this.updater.installNow() }]
+        : update?.status === "downloading"
+          ? [{ type: "separator" }, { label: `Downloading DisFuse ${update.version}…`, click: () => this.windows.showMain("/settings/desktop") }]
+          : [];
+
     const menu = Menu.buildFromTemplate([
       { label: title, enabled: false },
+      ...updateItems,
       ...(botItems.length ? [{ type: "separator" }, ...botItems] : []),
       { type: "separator" },
       { label: "Open DisFuse", click: () => this.windows.showMain() },

@@ -51,14 +51,144 @@ export default function DesktopSettings() {
         </div>
       ))}
 
-      <div className="option">
-        <label>
-          DisFuse {info?.version} ({info?.platform} {info?.arch})
-        </label>
-        <button type="button" className="df-primary-btn" onClick={() => window.disfuse.checkForUpdates()}>
-          Check for updates
-        </button>
-      </div>
+      <UpdatesPanel info={info} />
     </div>
+  );
+}
+
+/* ---- Updates ----------------------------------------------------------- */
+
+const PLATFORM = { darwin: "macOS", win32: "Windows", linux: "Linux" };
+
+function formatBytes(bytes) {
+  if (!bytes) return "0 MB";
+  return `${(bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0)} MB`;
+}
+
+function formatAgo(ms) {
+  const s = Math.round((Date.now() - ms) / 1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.round(s / 60)} min ago`;
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+  return new Date(ms).toLocaleDateString();
+}
+
+function UpdatesPanel({ info }) {
+  const [state, setState] = useState(null);
+  const [, tick] = useState(0);
+
+  useEffect(() => {
+    const updates = window.disfuse?.updates;
+    if (!updates) return;
+    updates.state().then(setState);
+    const off = updates.onState(setState);
+    /* keeps "checked … ago" fresh */
+    const timer = setInterval(() => tick((n) => n + 1), 30_000);
+    return () => {
+      off();
+      clearInterval(timer);
+    };
+  }, []);
+
+  const status = state?.status ?? "idle";
+  const version = state?.version;
+  const p = state?.progress;
+  const percent = Math.max(0, Math.min(100, p?.percent ?? 0));
+
+  let title;
+  let detail = null;
+  let action = null;
+
+  const checkButton = (label = "Check for updates") => (
+    <button type="button" className="df-primary-btn" onClick={() => window.disfuse.updates.check()}>
+      {label}
+    </button>
+  );
+
+  switch (status) {
+    case "unsupported":
+      title = "Updates are only available in the installed app.";
+      break;
+    case "checking":
+      title = "Checking for updates…";
+      action = (
+        <button type="button" className="df-primary-btn" disabled>
+          Checking…
+        </button>
+      );
+      break;
+    case "downloading":
+      title = `Downloading DisFuse ${version}…`;
+      detail = p?.total
+        ? `${Math.floor(percent)}% · ${formatBytes(p.transferred)} of ${formatBytes(p.total)}${p.bytesPerSecond ? ` · ${formatBytes(p.bytesPerSecond)}/s` : ""}`
+        : "Starting download…";
+      break;
+    case "ready":
+      title = `DisFuse ${version} is ready to install`;
+      detail = "Restart now to update, or it will be installed automatically the next time you quit DisFuse.";
+      action = (
+        <button type="button" className="df-primary-btn" onClick={() => window.disfuse.updates.install()}>
+          Restart to update
+        </button>
+      );
+      break;
+    case "installing":
+      title = `Installing DisFuse ${version}…`;
+      detail = "DisFuse will close and reopen on the new version in a moment.";
+      break;
+    case "up-to-date":
+      title = "DisFuse is up to date";
+      detail = state.checkedAt ? `Checked ${formatAgo(state.checkedAt)}` : null;
+      action = checkButton("Check again");
+      break;
+    case "error":
+      title = "Couldn't update DisFuse";
+      detail = state.error;
+      action = (
+        <>
+          <button type="button" className="dfd-updates__link" onClick={() => window.disfuse.openExternal("https://disfuse.xyz")}>
+            Download manually
+          </button>
+          {checkButton("Try again")}
+        </>
+      );
+      break;
+    default:
+      title = "Updates";
+      detail = "DisFuse checks for updates automatically.";
+      action = checkButton();
+  }
+
+  return (
+    <section className={`dfd-updates is-${status}`}>
+      <div className="dfd-updates__head">
+        <div className="dfd-updates__meta">
+          <span className="dfd-updates__eyebrow">
+            Version {info?.version ?? state?.currentVersion}
+            {info ? ` · ${PLATFORM[info.platform] ?? info.platform} ${info.arch}` : ""}
+          </span>
+          <strong className="dfd-updates__title">
+            {(status === "checking" || status === "installing") && <span className="dfd-updates__spinner" aria-hidden />}
+            {status === "ready" && <span className="dfd-updates__dot" aria-hidden />}
+            {title}
+          </strong>
+          {detail && <span className={`dfd-updates__detail${status === "error" ? " is-error" : ""}`}>{detail}</span>}
+        </div>
+        {action && <div className="dfd-updates__actions">{action}</div>}
+      </div>
+
+      {status === "downloading" && (
+        <div className="dfd-updates__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(percent)}>
+          <div className="dfd-updates__fill" style={{ width: `${Math.max(percent, 2)}%` }} />
+        </div>
+      )}
+
+      {(status === "downloading" || status === "ready") && state?.releaseNotes && (
+        <div className="dfd-updates__notes">
+          <span>What's new in {version}</span>
+          <p>{state.releaseNotes}</p>
+        </div>
+      )}
+    </section>
   );
 }

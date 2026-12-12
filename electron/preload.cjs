@@ -22,6 +22,13 @@ contextBridge.exposeInMainWorld("disfuse", {
   info: () => invoke("app:info"),
   openExternal: (url) => invoke("app:openExternal", String(url)),
   checkForUpdates: () => invoke("app:checkForUpdates"),
+
+  updates: {
+    state: () => invoke("updater:state"),
+    check: () => invoke("updater:check"),
+    install: () => invoke("updater:install"),
+    onState: (callback) => subscribe("disfuse:updater", callback),
+  },
   isOnline: () => invoke("app:online"),
   clearDiscordLogin: () => invoke("app:clearDiscordLogin"),
   onNavigate: (callback) => subscribe("disfuse:navigate", callback),
