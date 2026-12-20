@@ -6,6 +6,7 @@ import LoadingAnim from "@site/components/LoadingAnim";
 import DocsLink from "@site/components/DocsLink.jsx";
 
 import { DESKTOP_DOCS } from "../docs.js";
+import ReleaseNotes from "../components/ReleaseNotes.jsx";
 
 /* Settings → Desktop app: how the app behaves on this computer. Stored
    locally, not on the account, since they're about this machine. */
@@ -191,8 +192,7 @@ function UpdatesPanel({ info }) {
 
       {(status === "downloading" || status === "ready") && state?.releaseNotes && (
         <div className="dfd-updates__notes">
-          <span>What's new in {version}</span>
-          <p>{state.releaseNotes}</p>
+          <ReleaseNotes markdown={state.releaseNotes} />
         </div>
       )}
     </section>

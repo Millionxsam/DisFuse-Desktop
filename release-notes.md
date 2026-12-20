@@ -1,7 +1,7 @@
-## What's new
+## What's new in v1.0.2
 
-- Shared variables across all workspaces (Block projects)
-- Save blocks and workspace as image
+- Fixed a bug where projects using Version Control would only run one workspace's code
+- UI Improvements
 
 ## Install the app
 

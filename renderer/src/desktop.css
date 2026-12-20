@@ -309,13 +309,85 @@ html.df-desktop ::-webkit-scrollbar-track {
   font-size: 0.85rem;
   color: #aab3c5;
 }
-.dfd-updates__notes span {
-  display: block;
-  font-weight: 600;
-  color: #f3f7fb;
-  margin-bottom: 0.25rem;
+.dfd-notes > :first-child {
+  margin-top: 0;
 }
-.dfd-updates__notes p {
-  margin: 0;
-  white-space: pre-line;
+.dfd-notes > :last-child {
+  margin-bottom: 0;
+}
+.dfd-notes h3,
+.dfd-notes h4,
+.dfd-notes h5,
+.dfd-notes h6 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #dfe6f0;
+}
+.dfd-notes h3 {
+  font-size: 0.9rem;
+}
+/* A "## Heading" in the notes: styled like the card's old "What's new in x.y.z" label. */
+.dfd-notes h4 {
+  margin-bottom: 0.25rem;
+  font-size: inherit;
+  color: #f3f7fb;
+}
+.dfd-notes p {
+  margin: 0.4rem 0;
+}
+.dfd-notes ul,
+.dfd-notes ol {
+  margin: 0.3rem 0;
+  padding-left: 1.25rem;
+}
+.dfd-notes ul ul,
+.dfd-notes ol ol,
+.dfd-notes ul ol,
+.dfd-notes ol ul {
+  margin: 0.15rem 0;
+}
+.dfd-notes li {
+  margin: 0.15rem 0;
+}
+.dfd-notes li::marker {
+  color: #6f7a8f;
+}
+.dfd-notes strong {
+  color: #f3f7fb;
+  font-weight: 600;
+}
+.dfd-notes a {
+  color: #7fb2ff;
+  text-decoration: none;
+}
+.dfd-notes a:hover {
+  text-decoration: underline;
+}
+.dfd-notes code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.8rem;
+}
+.dfd-notes pre {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow-x: auto;
+}
+.dfd-notes pre code {
+  padding: 0;
+  background: none;
+}
+.dfd-notes blockquote {
+  margin: 0.4rem 0;
+  padding-left: 0.7rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+}
+.dfd-notes hr {
+  margin: 0.6rem 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
