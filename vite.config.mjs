@@ -127,9 +127,12 @@ function sitePatches() {
 }
 
 /* The website's public/ folder also holds its index.html, robots.txt and
-   service worker, none of which belong in the app. Only media is used. */
+   service worker, none of which belong in the app. Only media is used:
+   public/media, and public/blockly for Blockly's own sprites and sounds
+   (the workspace's trash can and zoom buttons). */
+const SITE_MEDIA = ["media", "blockly"];
+
 function siteMedia() {
-  const media = path.join(SITE_ROOT, "public", "media");
   let outDir;
   return {
     name: "disfuse:site-media",
@@ -137,14 +140,17 @@ function siteMedia() {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     configureServer(server) {
-      server.middlewares.use("/media", (req, res, next) => {
-        const file = path.join(media, decodeURIComponent(req.url.split("?")[0]));
-        if (!file.startsWith(media) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return next();
-        fs.createReadStream(file).pipe(res);
-      });
+      for (const folder of SITE_MEDIA) {
+        const media = path.join(SITE_ROOT, "public", folder);
+        server.middlewares.use(`/${folder}`, (req, res, next) => {
+          const file = path.join(media, decodeURIComponent(req.url.split("?")[0]));
+          if (!file.startsWith(media) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return next();
+          fs.createReadStream(file).pipe(res);
+        });
+      }
     },
     closeBundle() {
-      fs.cpSync(media, path.join(outDir, "media"), { recursive: true });
+      for (const folder of SITE_MEDIA) fs.cpSync(path.join(SITE_ROOT, "public", folder), path.join(outDir, folder), { recursive: true });
     },
   };
 }
