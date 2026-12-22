@@ -1,7 +1,11 @@
-## What's new in v1.0.2
+## What's new in v1.0.3
 
-- Fixed a bug where projects using Version Control would only run one workspace's code
-- UI Improvements
+- Better optimization: faster starting and restarting of bots
+- Fixed an issue where Blockly trash and zoom icons were not showing in the block workspace
+- Server inputs in the toolbox now come pre-filled with 'server of the interaction'
+- Fixed archived blocks showing in workshop preview
+- Added search and sorting to the Variables category and variable dropdowns
+- Fixed an issue where the number of blocks in workshop pack versions section was wrong
 
 ## Install the app
 
